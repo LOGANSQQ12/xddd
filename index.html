@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogansEbet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #1e1e1e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeInBody 1.2s ease;
+        }
+
+        @keyframes fadeInBody {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: #2c2c2c;
+            border-radius: 32px;
+            padding: 35px 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid #444;
+            animation: slideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-align: center;
+            color: #ff9f9f;
+            text-shadow: 0 2px 5px rgba(255, 150, 150, 0.3);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .sub {
+            text-align: center;
+            color: #b0b0b0;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ccc;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            background: #3a3a3a;
+            border: 1px solid #555;
+            color: #f0f0f0;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #ff9f9f;
+            box-shadow: 0 0 12px rgba(255, 159, 159, 0.4);
+            background: #3f3f3f;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0 25px;
+        }
+
+        button {
+            padding: 14px 28px;
+            background: transparent;
+            border: 1.5px solid #ff9f9f;
+            color: #ff9f9f;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.25s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            flex: 0 1 auto;
+            min-width: 200px;
+        }
+
+        button:hover {
+            background: #ff9f9f;
+            color: #1e1e1e;
+            border-color: #ff9f9f;
+            box-shadow: 0 5px 20px rgba(255, 159, 159, 0.5);
+            transform: scale(1.02);
+        }
+
+        .output-container {
+            background: #1e1e1e;
+            border-radius: 28px;
+            padding: 25px;
+            border: 1px solid #444;
+            max-height: 380px;
+            overflow-y: auto;
+            margin-top: 15px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .output {
+            color: #e0e0e0;
+            font-size: 1rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .word-count {
+            text-align: right;
+            margin: 12px 10px 0 0;
+            font-weight: 500;
+            color: #ffb5b5;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #aaa;
+            border-top: 1px solid #3a3a3a;
+            padding-top: 20px;
+        }
+
+        .footer a {
+            color: #ffb5b5;
+            text-decoration: none;
+            border-bottom: 1px dotted #ffb5b5;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        .output-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .output-container::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+        .output-container::-webkit-scrollbar-thumb {
+            background: #ff9f9f;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✦ LogansEbet ✦</h1>
+        <div class="sub">введи имя — получишь 250+ слов унижений</div>
+
+        <div class="input-group">
+            <label>Имя цели</label>
+            <input type="text" id="nameInput" placeholder="например, Дмитрий" autocomplete="off" value="Лох">
+        </div>
+
+        <div class="button-group">
+            <button id="generateBtn">⚡ сгенерировать</button>
+            <button id="copyBtn">📋 скопировать</button>
+        </div>
+
+        <div class="output-container">
+            <div id="output" class="output">Здесь появится уничтожающий текст...</div>
+        </div>
+        <div id="wordCount" class="word-count">Слов: 0</div>
+
+        <div class="footer">
+            разработано с ❤️‍🔥 — <a href="https://t.me/xyitalogansa" target="_blank">@xyitalogansa</a>
+        </div>
+    </div>
+
+    <script>
+        const insults = [
+            "{name}, ты конченое ничтожество, даже плесень на стене умнее тебя.",
+            "{name}, твой IQ ниже температуры кипения гелия, и это если повезёт.",
+            "Слушай сюда, {name}, если бы тупость лечили, ты бы умер от передозировки ещё в роддоме.",
+            "{name}, ты единственный человек, который может обосраться в стерильном боксе.",
+            "Глядя на тебя, {name}, даже дебил чувствует себя Нобелевским лауреатом.",
+            "{name}, по сравнению с тобой обезьяна с гранатой — образец тактического мышления.",
+            "{name}, если бы ты участвовал в конкурсе на самое бесполезное существо, ты бы занял второе место. Потому что ты даже не существо.",
+            "Твой рот, {name}, создан только для того, чтобы сосать, но и с этим ты справляешься отвратительно.",
+            "{name}, иди нахуй и заодно забери свою тупость, чтобы она никого больше не заражала.",
+            "{name}, ты настолько тупой, что думаешь, будси — это название болезни, а не марка авто.",
+            "{name}, твоё лицо способно разбить зеркало одним своим отражением.",
+            "{name}, когда ты родился, врач, наверное, воскликнул: «О боже, это же выкидыш!»",
+            "{name}, ты как геморрой — постоянно бесишь, а избавиться не получается.",
+            "{name}, если бы мозги раздавали бесплатно, ты бы стоял в очереди последним, потому что даже не понял бы, зачем это.",
+            "{name}, ты настолько уродлив, что когда ты заходишь в комнату, шторы сами задёргиваются.",
+            "{name}, твой голос звучит как смесь дрели и предсмертного хрипа дохлой кошки.",
+            "{name}, ты единственный человек, которого игнорит даже спам.",
+            "{name}, у тебя интеллекта меньше, чем у табуретки, но табуретка хотя бы полезная.",
+            "{name}, если бы ты был членом, ты был бы крайней плотью — бесполезным придатком, о котором все забывают.",
+            "{name}, твоя жизнь — это пример того, как не надо жить, и даже черви отказываются есть твой труп из принципа.",
+            "{name}, когда ты говоришь, даже глухие начинают слышать, чтобы заткнуть уши.",
+            "{name}, ты как аборт, который выжил, чтобы мучить человечество.",
+            "{name}, я бы послал тебя нахуй, но ты там уже прописался и даже коммуналку платишь.",
+            "{name}, от тебя воняет так, будто ты купаешься в помоях и сушишься над сероводородом.",
+            "{name}, ты настолько никчёмный, что даже тень от тебя убегает в солнечный день.",
+            "{name}, если бы тупость была олимпийским видом спорта, ты бы взял золото, даже не разминаясь.",
+            "{name}, ты единственный человек, который может опоздать на собственную смерть.",
+            "{name}, у тебя нет будущего, потому что прошлое слишком стыдно, а настоящее — просто катастрофа.",
+            "{name}, ты как козёл в огороде — только жрёшь и гадишь, а пользы ноль.",
+            "{name}, твой мозг можно нанимать для исследования пустоты — он с ней идентичен.",
+            "{name}, если бы уродство измеряли в попугаях, ты был бы целой стаей макак.",
+            "{name}, иди нахуй, выпей йаду и сдохни, мир станет чище.",
+            "{name}, ты настолько тупой, что пытаешься скачать оперативную память с интернета.",
+            "{name}, твой член меньше, чем твой IQ, а это уже клиника.",
+            "{name}, ты бы ещё в жопу себе розу воткнул, чтобы хоть кто-то тебя понюхал.",
+            "{name}, если бы ты был цветком, ты был бы кактусом в заднице — больно и бесполезно.",
+            "{name}, ты единственный человек, который может испортить даже порожняк.",
+            "{name}, твой голос выебывается даже перед глухонемыми.",
+            "{name}, ты такое ничтожество, что даже пыль под диваном чувствует себя важнее.",
+            "{name}, ты бы и экзамен по членососанию завалил, потому что сосёшь хреново."
+        ];
+
+        const nameInput = document.getElementById('nameInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const outputDiv = document.getElementById('output');
+        const wordCountSpan = document.getElementById('wordCount');
+        const copyBtn = document.getElementById('copyBtn');
+
+        function countWords(str) {
+            return str.split(/\s+/).filter(w => w.length > 0).length;
+        }
+
+        function generateLongInsult(name) {
+            if (!name) name = "Чувак";
+            let result = [];
+            let totalWords = 0;
+            const target = 250;
+
+            while (totalWords < target) {
+                const randomIndex = Math.floor(Math.random() * insults.length);
+                let phrase = insults[randomIndex].replace(/{name}/g, name);
+                result.push(phrase);
+                totalWords += countWords(phrase);
+            }
+            return result.join(' ');
+        }
+
+        function updateOutput() {
+            const name = nameInput.value.trim();
+            const longText = generateLongInsult(name);
+            outputDiv.textContent = longText;
+            wordCountSpan.textContent = `Слов: ${countWords(longText)}`;
+        }
+
+        generateBtn.addEventListener('click', updateOutput);
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') updateOutput();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const text = outputDiv.textContent;
+            if (text && !text.includes('Здесь появится')) {
+                navigator.clipboard.writeText(text)
+                    .then(() => alert('Скопировано, господин!'))
+                    .catch(() => alert('Не удалось скопировать'));
+            }
+        });
+
+        window.onload = () => {
+            nameInput.value = "Лох";
+            updateOutput();
+        };
+    </script>
+</body>
+</html>
